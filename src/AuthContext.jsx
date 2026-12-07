@@ -1,5 +1,7 @@
 import { createContext, useContext, useState } from "react";
 
+const STORAGE_KEY = "@canoasbus:usuario";
+
 const CONTAS_DEV = {
   usuario: {
     id: 1,
@@ -33,8 +35,22 @@ const CONTAS_DEV = {
 
 const AuthContext = createContext(null);
 
+function lerUsuarioSalvo() {
+  try {
+    const salvo = localStorage.getItem(STORAGE_KEY);
+    return salvo ? JSON.parse(salvo) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function AuthProvider({ children }) {
-  const [usuario, setUsuario] = useState(null);
+  const [usuario, setUsuario] = useState(lerUsuarioSalvo);
+
+  function salvarSessao(dadosSessao) {
+    setUsuario(dadosSessao);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dadosSessao));
+  }
 
   function loginComo(tipo) {
     const conta = CONTAS_DEV[tipo];
@@ -62,6 +78,7 @@ export function AuthProvider({ children }) {
 
   function logout() {
     setUsuario(null);
+    localStorage.removeItem(STORAGE_KEY);
   }
 
   return (
