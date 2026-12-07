@@ -1,10 +1,8 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from "./AuthContext";
-
-import { LoginPage } from './pages/publico/LoginPage.jsx'
+import { LoginPage } from './pages/publico/LoginPage.jsx';
 import { CriarContaPage } from './pages/publico/CriarContaPage.jsx';
-
-import { DadosCadastroPage } from './pages/usuario/DadosCadastroPage.jsx'
+import { DadosCadastroPage } from './pages/usuario/DadosCadastroPage.jsx';
 import { FavoritosPage } from './pages/usuario/FavoritosPage.jsx';
 import { LinhasPage } from './pages/usuario/LinhasPage.jsx';
 import { PontosPage } from './pages/usuario/PontosPage.jsx';
@@ -17,6 +15,22 @@ import { CadastroAdm } from './pages/administrador/CadastroAdm.jsx';
 
 import './global.css';
 
+export function BotaoLogoff({ className = "" }) {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/", { replace: true });
+  }
+
+  return (
+    <button type="button" className={className} onClick={handleLogout}>
+      Sair
+    </button>
+  );
+}
+
 function Layout({ variante }) {
   const { usuario } = useAuth();
 
@@ -25,15 +39,19 @@ function Layout({ variante }) {
   }
 
   if (variante === "admin" && usuario.role !== "admin") {
-    return <Navigate to="/mapas" replace />;
+    return <Navigate to="/usuario/mapas" replace />;
   }
 
   if (variante === "usuario" && usuario.role !== "usuario") {
-    return <Navigate to="/mapasadm" replace />;
+    return <Navigate to="/admin/MapasAdm" replace />;
   }
 
   return (
     <div className="appContainer">
+      <header className="topbar">
+        <span>{usuario.nome}</span>
+        <BotaoLogoff className="btnLogout" />
+      </header>
       <Outlet />
     </div>
   );
@@ -43,7 +61,6 @@ export function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-
         <Routes>
           <Route path="/" element={<LoginPage />} />
           <Route path="/criar-conta" element={<CriarContaPage />} />
@@ -60,7 +77,7 @@ export function App() {
             <Route path="/admin/MapasAdm" element={<MapasAdm />} />
             <Route path="/admin/linhasadm" element={<LinhasAdm />} />
             <Route path="/admin/pontosadm" element={<PontosAdm />} />
-            <Route path="/admin/cadastroadm" element={<CadastroAdm/>}/>
+            <Route path="/admin/cadastroadm" element={<CadastroAdm />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
