@@ -7,7 +7,6 @@ import { FavoritosPage } from './pages/usuario/FavoritosPage.jsx';
 import { LinhasPage } from './pages/usuario/LinhasPage.jsx';
 import { PontosPage } from './pages/usuario/PontosPage.jsx';
 import { MapasPage } from './pages/usuario/MapasPage.jsx';
-
 import { MapasAdm } from './pages/administrador/MapasAdm.jsx';
 import { LinhasAdm } from './pages/administrador/LinhasAdm.jsx';
 import { PontosAdm } from './pages/administrador/PontosAdm.jsx';
@@ -48,10 +47,6 @@ function Layout({ variante }) {
 
   return (
     <div className="appContainer">
-      <header className="topbar">
-        <span>{usuario.nome}</span>
-        <BotaoLogoff className="btnLogout" />
-      </header>
       <Outlet />
     </div>
   );
