@@ -1,3 +1,4 @@
+import { Link, useNavigate } from 'react-router-dom';
 import { Cabecalho } from '../../components/Cabecalho';
 import { Rodape } from '../../components/Rodape';
 import styles from './FavoritosPage.module.css';
@@ -10,6 +11,14 @@ export function FavoritosPage() {
 
 
             <main className={styles.mainFavoritos}>
+                <aside className={styles.breadcrumbContainer}>
+                    <nav aria-label="breadcrumb">
+                        <ol className={styles.breadcrumb}>
+                            <li><Link to="/dadoscadastro">Meu cadastro</Link></li>
+                            <li aria-current="page">Favoritos</li>
+                        </ol>
+                    </nav>
+                </aside>
                 <div className={styles.conteudoCabecalho}>
                     <div>
                         <h1 className={styles.conteudoTitulo}>Favoritos</h1>
