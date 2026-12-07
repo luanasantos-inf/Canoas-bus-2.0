@@ -3,11 +3,19 @@
   background-color: var(--background-cabecalho-rodape);
   border-bottom: 1px solid var(--detalhes);
   padding: 15px 24px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
   width: 100%;
   box-sizing: border-box;
+}
+
+.cabecalhoEsquerda {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-self: start;
 }
 
 .cabecalhoLogo {
@@ -19,7 +27,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 20px;
+  flex-shrink: 0;
 }
 
 .cabecalhoTitulo {
@@ -28,45 +37,94 @@
   font-size: 20px;
   color: var(--titulos-textos);
   margin: 0;
+  white-space: nowrap;
 }
 
 .cabecalhoLocalizacao {
   display: flex;
   align-items: center;
+  justify-content: center;
+  justify-self: center;
   gap: 6px;
   color: var(--titulos-textos);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: var(--fonte-400);
+  white-space: nowrap;
 }
 
+.cabecalhoLocalizacao svg,
 .cabecalhoLocalizacao i {
   color: var(--cor-laranja-primario);
-  font-size: 1rem;
+  font-size: 1.1rem;
+  flex-shrink: 0;
 }
 
 .cabecalhoLocalizacao p {
   margin: 0;
 }
 
-.cabecalhoTituloLocalizacao {
+.cabecalhoAcoes,
+.cabecalhoNavegacao {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex: 1; 
+  justify-content: flex-end;
+  justify-self: end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cabecalhoNavegacao a {
+  text-decoration: none;
+  color: var(--titulos-textos);
+  font-size: 0.9rem;
+  font-weight: var(--fonte-500);
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cabecalhoNavegacao a:hover {
+  background-color: var(--cor-background-corpo);
+  color: var(--cor-laranja-primario);
+}
+
+.cabecalhoUsuario {
+  font-size: 0.875rem;
+  font-weight: var(--fonte-600, var(--fonte-500));
+  color: var(--titulos-textos);
+  padding: 0.35rem 0.65rem;
+  border-left: 1px solid var(--detalhes);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.cabecalhoBadgeAdmin {
+  font-size: 0.75rem;
+  font-weight: var(--fonte-700);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--cor-laranja-primario);
+  color: var(--titulos-textos);
+  white-space: nowrap;
 }
 
 .mudarTema {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.375rem;
-  padding: 0.4rem 0.75rem;
+  padding: 0.45rem 0.7rem;
   border-radius: 8px;
   border: 1px solid var(--detalhes);
   background-color: var(--cor-background-corpo);
   color: var(--titulos-textos);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: var(--fonte-500);
   cursor: pointer;
+  flex-shrink: 0;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -74,4 +132,75 @@
   background-color: var(--cor-laranja-primario);
   border-color: var(--cor-laranja-primario);
   color: var(--titulos-textos);
+}
+
+.cabecalhoSair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--detalhes);
+  background-color: transparent;
+  color: var(--titulos-textos);
+  font-family: var(--fonte-global);
+  font-size: 0.875rem;
+  font-weight: var(--fonte-500);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cabecalhoSair:hover {
+  background-color:var(--cor-vermelho-primario);
+  border-color: var(--cor-vermelho-primario);
+  color: var(--cor-texto-claro);
+}
+
+.mudarTema:focus-visible,
+.cabecalhoSair:focus-visible,
+.cabecalhoNavegacao a:focus-visible {
+  outline: 2px solid var(--cor-laranja-primario);
+  outline-offset: 2px;
+}
+
+
+.cabecalhoAdmin {
+  border-bottom-color: var(--cor-laranja-primario);
+}
+
+@media (max-width: 1100px) {
+  .cabecalho {
+    grid-template-columns: 1fr auto;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .cabecalhoLocalizacao {
+    justify-self: end;
+  }
+
+  .cabecalhoNavegacao {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    justify-content: flex-start;
+    padding-top: 8px;
+    border-top: 1px solid var(--detalhes);
+  }
+}
+
+@media (max-width: 540px) {
+  .cabecalho {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cabecalhoTitulo {
+    font-size: 18px;
+  }
+
+  .cabecalhoUsuario {
+    border-left: none;
+    margin-left: 0;
+    padding-left: 0;
+  }
 }
