@@ -11,7 +11,7 @@ import { useAuth } from '../AuthContext.jsx';
 
 const CLASSES_VARIANTE = {
   publico: styles.cabecalhoPublico,
-  usuario: styles.cabecalhoUsuario,
+  usuario: styles.cabecalhoVarianteUsuario,
   admin: styles.cabecalhoAdmin,
 };
 
@@ -30,39 +30,45 @@ export function Cabecalho({ variante = 'publico', nomeUsuario }) {
     navigate('/');
   }
 
+  const botaoTema = (
+    <button
+      className={styles.mudarTema}
+      type="button"
+      onClick={alternarTema}
+      aria-label={ehEscuro ? 'Ativar modo claro' : 'Ativar modo escuro'}
+    >
+      {ehEscuro ? <MdLightMode /> : <MdDarkMode />}
+    </button>
+  );
+
   return (
     <header className={`${styles.cabecalho} ${classeVariante}`.trim()}>
-      <div className={styles.cabecalhoLogo}>
-        <MdDirectionsBus aria-hidden="true" />
-      </div>
-
-      <div className={styles.cabecalhoTituloLocalizacao}>
-        <h1 className={styles.cabecalhoTitulo}>Canoas Bus</h1>
-
-        <div className={styles.cabecalhoLocalizacao}>
-          <MdLocationOn aria-hidden="true" />
-          <p>Canoas, RS</p>
+      <div className={styles.cabecalhoEsquerda}>
+        <div className={styles.cabecalhoLogo}>
+          <MdDirectionsBus aria-hidden="true" />
         </div>
-
-        <button
-          className={styles.mudarTema}
-          type="button"
-          onClick={alternarTema}
-          aria-label={ehEscuro ? 'Ativar modo claro' : 'Ativar modo escuro'}
-        >
-          {ehEscuro ? <MdLightMode /> : <MdDarkMode />}
-        </button>
+        <h1 className={styles.cabecalhoTitulo}>Canoas Bus</h1>
       </div>
 
-      {variante === 'publico' && null}
+      <div className={styles.cabecalhoLocalizacao}>
+        <MdLocationOn aria-hidden="true" />
+        <p>Canoas, RS</p>
+      </div>
+
+      {variante === 'publico' && (
+        <div className={styles.cabecalhoAcoes}>{botaoTema}</div>
+      )}
 
       {variante === 'usuario' && (
         <nav className={styles.cabecalhoNavegacao} aria-label="Menu do usuário">
-          <Link to="usuario/mapas">Mapas</Link>
-          <Link to="usuario/pontos">Pontos</Link>
-          <Link to="usuario/linhas">Linhas</Link>
-          <Link to="usuario/favoritos">Favoritos</Link>
-          {nomeUsuario && <span className={styles.cabecalhoUsuario}>{nomeUsuario}</span>}
+          <Link to="/usuario/mapas">Mapas</Link>
+          <Link to="/usuario/pontos">Pontos</Link>
+          <Link to="/usuario/linhas">Linhas</Link>
+          <Link to="/usuario/favoritos">Favoritos</Link>
+          {nomeUsuario && (
+            <span className={styles.cabecalhoUsuario}>{nomeUsuario}</span>
+          )}
+          {botaoTema}
           <button
             type="button"
             className={styles.cabecalhoSair}
@@ -80,6 +86,7 @@ export function Cabecalho({ variante = 'publico', nomeUsuario }) {
           <Link to="/admin/linhasadm">Gerenciar Linhas</Link>
           <Link to="/admin/pontosadm">Gerenciar Pontos</Link>
           <Link to="/admin/mapasadm">Gerenciar Mapas</Link>
+          {botaoTema}
           <button
             type="button"
             className={styles.cabecalhoSair}
