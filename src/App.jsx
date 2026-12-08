@@ -2,15 +2,18 @@ import { BrowserRouter, Routes, Route, Navigate, Outlet, useNavigate } from 'rea
 import { AuthProvider, useAuth } from "./AuthContext";
 import { LoginPage } from './pages/publico/LoginPage.jsx';
 import { CriarContaPage } from './pages/publico/CriarContaPage.jsx';
+
 import { DadosCadastroPage } from './pages/usuario/DadosCadastroPage.jsx';
 import { FavoritosPage } from './pages/usuario/FavoritosPage.jsx';
 import { LinhasPage } from './pages/usuario/LinhasPage.jsx';
 import { PontosPage } from './pages/usuario/PontosPage.jsx';
 import { MapasPage } from './pages/usuario/MapasPage.jsx';
-import { MapasAdm } from './pages/administrador/MapasAdm.jsx';
+
+
 import { LinhasAdm } from './pages/administrador/LinhasAdm.jsx';
 import { PontosAdm } from './pages/administrador/PontosAdm.jsx';
 import { CadastroAdm } from './pages/administrador/CadastroAdm.jsx';
+import { MapasAdm } from './pages/administrador/MapasAdm.jsx';
 
 import './global.css';
 
@@ -69,7 +72,7 @@ export function App() {
           </Route>
 
           <Route element={<Layout variante="admin" />}>
-            <Route path="/admin/MapasAdm" element={<MapasAdm />} />
+            <Route path="/admin/mapasadm" element={<MapasAdm />} />
             <Route path="/admin/linhasadm" element={<LinhasAdm />} />
             <Route path="/admin/pontosadm" element={<PontosAdm />} />
             <Route path="/admin/cadastroadm" element={<CadastroAdm />} />
