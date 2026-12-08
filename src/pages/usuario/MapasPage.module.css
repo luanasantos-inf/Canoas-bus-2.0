@@ -1,16 +1,18 @@
-.paginaMapasWrapper{
+.paginaMapasWrapper {
   height: 100vh;
   height: 100dvh;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-corpo);
+  color: var(--titulos-textos);
 }
 
 .paginaMapasWrapper .mapaArea {
   position: relative;
   isolation: isolate;
-
   flex: 1;
   min-height: 0;
-
   display: block;
   padding: 0;
 }
@@ -18,20 +20,21 @@
 #mapa {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
 }
 
 .mapaBusca,
 .mapaDetalhes {
   position: absolute;
-  z-index: 1;
-
+  z-index: 1000;
   width: 320px;
   padding: 20px;
-
-  background-color: var(--cor-branco);
+  background-color: var(--background-cabecalho-rodape);
+  color: var(--titulos-textos);
+  border: 1px solid var(--detalhes);
   border-radius: 12px;
   box-shadow: 0 4px 20px #00000014;
+  box-sizing: border-box;
 }
 
 .mapaBusca {
@@ -50,7 +53,9 @@
 
 .mapaBusca h2,
 .mapaDetalhes h2 {
+  margin: 0 0 6px;
   font-size: 20px;
+  color: var(--titulos-textos);
 }
 
 @media (max-width: 767px) {
@@ -69,12 +74,11 @@
     border-radius: 16px 16px 0 0;
   }
 
-  .mapaArea:has(.mapaDetalhes:not([hidden]))
-    .leaflet-bottom {
+  .mapaArea:has(.mapaDetalhes:not([hidden])) .leaflet-bottom {
     bottom: var(--altura-painel, 200px);
   }
 
-  .pagina-mapa .leaflet-top.leaflet-right {
+  .paginaMapasWrapper .leaflet-top.leaflet-right {
     top: 170px;
   }
 }
