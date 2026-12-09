@@ -99,7 +99,7 @@
 }
 
 .campo input[aria-invalid="true"] {
-  border-color: #d92d20;
+  border-color: var(--cor-vermelho-alerta);
 }
 
 .campoAjuda {
@@ -114,10 +114,10 @@
   min-height: 1.1em;
   font-size: 0.8rem;
   font-weight: var(--fonte-500);
-  color: #d92d20;
+  color:var(--cor-vermelho-alerta);
 }
 
-/* Bloco do mapa */
+
 .campoMapa {
   grid-column: 1 / -1;
   display: flex;
@@ -171,7 +171,6 @@
   margin-bottom: 10px;
 }
 
-/* Estilos auxiliares para itens/checkboxes de linha dentro de #listaLinhas */
 .opcaoLinha {
   display: inline-flex;
   align-items: center;

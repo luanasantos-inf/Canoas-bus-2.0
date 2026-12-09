@@ -41,7 +41,7 @@
   font-weight: var(--fonte-600, var(--fonte-500));
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--textos-secundarios, var(--titulos-textos));
+  color:var(--titulos-textos);
 }
 
 .breadcrumb li {
@@ -91,7 +91,7 @@
 .conteudoDescricao {
   font-size: 0.95rem;
   font-weight: var(--fonte-400);
-  color: var(--textos-secundarios, var(--titulos-textos));
+  color:  var(--titulos-textos);
   margin: 0;
 }
 
@@ -125,7 +125,7 @@
 }
 
 .campoBusca input::placeholder {
-  color: var(--textos-secundarios, var(--titulos-textos));
+  color:  var(--titulos-textos);
   opacity: 0.75;
 }
 
@@ -138,7 +138,7 @@
 .campoBusca svg {
   position: absolute;
   right: 12px;
-  color: var(--textos-secundarios, var(--titulos-textos));
+  color: var(--titulos-textos);
   pointer-events: none;
 }
 
@@ -166,7 +166,7 @@
   font-weight: var(--fonte-700);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--textos-secundarios, var(--titulos-textos));
+  color: var(--titulos-textos);
   white-space: nowrap;
 }
 
@@ -206,7 +206,7 @@
 
 .itinerarioLinha {
   font-size: 0.875rem;
-  color: var(--textos-secundarios, var(--titulos-textos));
+  color: var(--titulos-textos);
 }
 
 .acoesLinha {
@@ -236,15 +236,14 @@
 }
 
 .botaoExcluir {
-  border-color: color-mix(in srgb, #d92d20 35%, var(--detalhes));
-  background-color: color-mix(in srgb, #d92d20 10%, var(--background-cabecalho-rodape));
-  color: #d92d20;
+  border-color: var(--cor-vermelho-alerta);
+
 }
 
 .botaoExcluir:hover {
-  background-color: #d92d20;
-  border-color: #d92d20;
-  color: #ffffff;
+  background-color: var(--cor-vermelho-hover);
+  border-color: var(--cor-vermelho-hover);
+  color: (--cor-titulos-textos);
 }
 
 .tabelaRodape {
@@ -255,7 +254,7 @@
   gap: 12px;
   padding: 14px 20px;
   font-size: 0.85rem;
-  color: var(--textos-secundarios, var(--titulos-textos));
+  color: var(--titulos-textos);
 }
 
 .cartoes {
@@ -269,7 +268,7 @@
   border-radius: 12px;
   border: 1px dashed var(--detalhes);
   background-color: var(--background-cabecalho-rodape);
-  color: var(--textos-secundarios, var(--titulos-textos));
+  color: var(--titulos-textos);
   font-size: 0.925rem;
 }
 

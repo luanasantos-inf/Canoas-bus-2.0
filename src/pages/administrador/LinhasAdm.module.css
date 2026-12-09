@@ -110,7 +110,7 @@
 
 .campo input[aria-invalid="true"],
 .campo textarea[aria-invalid="true"] {
-  border-color: #d92d20;
+  border-color: var(--cor-vermelho-alerta);
 }
 
 .campoAjuda {
@@ -125,10 +125,9 @@
   min-height: 1.1em;
   font-size: 0.8rem;
   font-weight: var(--fonte-500);
-  color: #d92d20;
+  color: var(--cor-vermelho-alerta);
 }
 
-/* Botões de ação */
 .acoesFormulario {
   display: flex;
   align-items: center;

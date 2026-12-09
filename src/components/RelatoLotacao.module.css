@@ -25,11 +25,11 @@
 }
 
 .neutro {
-  background-color: #94a3b8;
+  background-color: var(--detalhes);
 }
 
 .baixa {
-  background-color: #16a34a;
+  background-color: var(--cor-verde-alerta);
 }
 
 .media {
@@ -37,11 +37,11 @@
 }
 
 .alta {
-  background-color: #d92d20;
+  background-color: var(--cor-vermelho-alerta);
 }
 
 .rotuloStatus {
-  font-weight: var(--fonte-700, 700);
+  font-weight: var(--fonte-700);
   color: var(--titulos-textos);
 }
 
@@ -80,8 +80,8 @@
 
 .btn_baixa:hover,
 .btn_baixa.selecionado {
-  border-color: #16a34a;
-  color: #16a34a;
+  border-color:var(--cor-verde-alerta);
+  color: var(--cor-verde-alerta);
 }
 
 .btn_media:hover,
@@ -92,13 +92,13 @@
 
 .btn_alta:hover,
 .btn_alta.selecionado {
-  border-color: #d92d20;
-  color: #d92d20;
+  border-color: var(--cor-vermelho-alerta);
+  color: var(--cor-vermelho-alerta);
 }
 
 .feedback {
   font-size: 0.78rem;
   font-weight: var(--fonte-600, 600);
-  color: #16a34a;
+  color: var(--cor-verde-alerta);
   margin-left: 4px;
 }
