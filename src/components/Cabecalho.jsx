@@ -17,7 +17,7 @@ const CLASSES_VARIANTE = {
 
 export function Cabecalho({ variante = 'publico', nomeUsuario }) {
   const { tema, alternarTema } = useTema();
-  const { logout } = useAuth(); // confira o nome exportado em AuthContext.jsx
+  const { logout } = useAuth();
   const navigate = useNavigate();
 
   const ehEscuro = tema === 'dark';
@@ -83,9 +83,9 @@ export function Cabecalho({ variante = 'publico', nomeUsuario }) {
         <nav className={styles.cabecalhoNavegacao} aria-label="Menu administrativo">
           <span className={styles.cabecalhoBadgeAdmin}>Admin</span>
           <Link to="/admin/cadastroadm">Meu Perfil</Link>
-          <Link to="/admin/linhasadm">Gerenciar Linhas</Link>
-          <Link to="/admin/pontosadm">Gerenciar Pontos</Link>
-          <Link to="/admin/mapasadm">Gerenciar Mapas</Link>
+          <Link to="/admin/linhasadm">Linhas</Link>
+          <Link to="/admin/pontosadm">Pontos</Link>
+          <Link to="/admin/mapasadm">Mapas</Link>
           {botaoTema}
           <button
             type="button"
