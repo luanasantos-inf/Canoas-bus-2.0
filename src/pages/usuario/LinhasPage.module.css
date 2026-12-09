@@ -10,6 +10,9 @@
   font-family: var(--fonte-global);
 }
 
+.mainLinhas {
+  flex: 1;
+}
 
 .mainLinhas {
   font-family: var(--fonte-global);
@@ -92,7 +95,6 @@
   margin: 0;
 }
 
-/* Barra de busca */
 .barraBusca {
   display: flex;
   align-items: center;
@@ -140,7 +142,6 @@
   pointer-events: none;
 }
 
-/* Caixa da tabela */
 .tabelaCaixa {
   background-color: var(--background-cabecalho-rodape);
   border: 1px solid var(--detalhes);
@@ -192,7 +193,6 @@
   text-align: right;
 }
 
-/* Classes auxiliares para o conteúdo interno das linhas/células */
 .numeroLinha {
   font-weight: var(--fonte-700);
   color: var(--cor-laranja-primario);
@@ -247,7 +247,6 @@
   color: #ffffff;
 }
 
-/* Rodapé da tabela */
 .tabelaRodape {
   display: flex;
   align-items: center;
@@ -259,7 +258,6 @@
   color: var(--textos-secundarios, var(--titulos-textos));
 }
 
-/* Cartões (mobile) e mensagem vazia */
 .cartoes {
   display: none;
 }
@@ -283,7 +281,27 @@
   outline-offset: 2px;
 }
 
-/* Responsividade */
+.tabela th:last-child,
+.tabela td:last-child {
+  text-align: left;
+}
+
+.celulaLotacao {
+  min-width: 280px;
+}
+
+.topoCartaoLinha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topoCartaoLinha .nomeLinha {
+  margin: 0;
+  font-size: 1rem;
+}
+
+
 @media (max-width: 768px) {
   .mainLinhas {
     padding: 20px 16px 36px;
