@@ -17,6 +17,8 @@ import { MapasAdm } from './pages/administrador/MapasAdm.jsx';
 
 import './global.css';
 
+import { LotacaoProvider } from './LotacaoContext.jsx';
+
 export function BotaoLogoff({ className = "" }) {
   const { logout } = useAuth();
   const navigate = useNavigate();
@@ -58,6 +60,7 @@ function Layout({ variante }) {
 export function App() {
   return (
     <AuthProvider>
+      <LotacaoProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LoginPage />} />
@@ -81,6 +84,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
+      </LotacaoProvider>
     </AuthProvider>
   );
 }
