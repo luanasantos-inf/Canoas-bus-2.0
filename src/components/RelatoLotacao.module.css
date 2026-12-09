@@ -1,0 +1,104 @@
+.caixaLotacao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--detalhes);
+  background-color: var(--cor-background-corpo, var(--background-cabecalho-rodape));
+  font-family: var(--fonte-global, "Inter", sans-serif);
+}
+
+.statusAtual {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.indicador {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.neutro {
+  background-color: #94a3b8;
+}
+
+.baixa {
+  background-color: #16a34a;
+}
+
+.media {
+  background-color: var(--cor-laranja-primario);
+}
+
+.alta {
+  background-color: #d92d20;
+}
+
+.rotuloStatus {
+  font-weight: var(--fonte-700, 700);
+  color: var(--titulos-textos);
+}
+
+.metaStatus {
+  font-size: 0.78rem;
+  color: var(--titulos-textos);
+  opacity: 0.75;
+}
+
+.grupoBotoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pergunta {
+  font-size: 0.8rem;
+  color: var(--titulos-textos);
+  opacity: 0.85;
+  margin-right: 4px;
+}
+
+.botaoVoto {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--detalhes);
+  background-color: var(--background-cabecalho-rodape);
+  color: var(--titulos-textos);
+  font-family: var(--fonte-global, "Inter", sans-serif);
+  font-size: 0.78rem;
+  font-weight: var(--fonte-600, 600);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn_baixa:hover,
+.btn_baixa.selecionado {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.btn_media:hover,
+.btn_media.selecionado {
+  border-color: var(--cor-laranja-primario);
+  color: var(--cor-laranja-primario);
+}
+
+.btn_alta:hover,
+.btn_alta.selecionado {
+  border-color: #d92d20;
+  color: #d92d20;
+}
+
+.feedback {
+  font-size: 0.78rem;
+  font-weight: var(--fonte-600, 600);
+  color: #16a34a;
+  margin-left: 4px;
+}
